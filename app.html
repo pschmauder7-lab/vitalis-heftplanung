@@ -281,6 +281,52 @@ td.deal input{color:#7f4c00;font-weight:700}
 .hn{font-weight:400;color:var(--soft);font-size:13px}
 @media(max-width:700px){.cdw{margin-top:-4px}.cd{font-size:13.5px;padding:5px 12px}}
 
+/* Redaktion / Artikelpool */
+body:not(.red) #rk,body:not(.red) #rbar,body.red #pbar1,body.red #kpis,body.red .cdw,body.red #chips,body.red #mini,body.red footer,body.red #issSel{display:none!important}
+#rk .plak.rp{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+#rkNew{background:#ff5a3c;border-radius:99px;font-size:.62em;padding:2px 8px;vertical-align:middle;margin-left:6px;text-shadow:none}
+.tabs .tc{font-weight:700;font-size:12.5px;background:rgba(0,0,0,.07);border-radius:99px;padding:1px 8px;margin-left:2px}
+.tabs button[aria-selected=true] .tc{background:#e0f5f2;color:var(--tdd)}
+.ag{margin-bottom:28px}.ag h2{font-size:26px;font-weight:800;text-transform:uppercase;color:var(--tdd);margin:6px 0 12px}.ag h2 small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--soft);text-transform:none;margin-left:6px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.ac{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh);cursor:pointer;display:flex;flex-direction:column;gap:9px;transition:transform .2s var(--ease),box-shadow .2s;outline-offset:3px}
+.ac:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,60,60,.13)}.ac:active{transform:scale(.98)}
+.ac h4{font-size:19px;line-height:1.25;margin:0;font-weight:700}
+.at{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rb{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:99px}
+.rb-informativ{background:#dff4f1;color:#007a78}.rb-diagnosen{background:#ece4fb;color:#5b34a6}.rb-{background:var(--bg3);color:var(--mut)}
+.neu{background:#ff5a3c;color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;animation:neu 1.8s ease-in-out infinite}
+@keyframes neu{50%{box-shadow:0 0 0 6px rgba(255,90,60,.15)}}
+.fit{background:#fff1d6;color:#7f4c00;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.af{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-width:0}.af span:not(.fi){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.af b{color:var(--soft);font-size:13px}
+.fi{flex:none;display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 5px;border-radius:5px;background:var(--f);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.03em}
+.an{font-size:14px;color:var(--mut);background:var(--bg2);border-radius:8px;padding:7px 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.am{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft)}.am .cc{margin-left:auto}
+.ai{margin-top:auto;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);padding:8px 10px;font-size:15px;font-weight:600;color:var(--tdd)}
+.ai.used{background:#e7f6ec;border-color:transparent;color:#1f6b3e;display:flex;align-items:center}
+.mut{color:var(--soft)}
+.aempty{text-align:center;padding:56px 20px;background:var(--bg);border:2px dashed var(--line2);border-radius:20px}
+.aempty .big,.dz .big,#dropOv .big{font-size:44px;line-height:1;display:block;margin-bottom:8px}
+.aempty h3{font-size:30px;text-transform:uppercase;color:var(--tdd);margin-bottom:6px}.aempty p{color:var(--mut);margin:0 auto 18px;max-width:460px}
+.dz{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px dashed var(--line2);border-radius:14px;padding:20px;text-align:center;color:var(--mut);cursor:pointer;transition:border-color .2s,background .2s}
+.dz:hover{border-color:var(--td);background:#f0faf8}.dz b{color:var(--ink)}.dz .big{font-size:30px;color:var(--td)}
+.fl2{display:grid;gap:8px}.fr{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fr.cur{border-color:#9edcd3;background:#f3fbfa}.fn{flex:1;min-width:0}.fn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}.fn small{color:var(--soft);font-size:12.5px}
+.nv{color:var(--tdd);font-weight:700}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.up{margin-top:10px;cursor:pointer}
+.seg2{display:flex;gap:8px;margin-top:4px}.seg2 button{flex:1;min-height:46px;border-radius:10px;border:1.5px solid var(--line2);background:var(--bg);font-weight:700;font-size:15px;color:var(--mut);transition:all .2s var(--ease)}
+.seg2 button[aria-pressed=true]{border-color:var(--td);background:#e6f7f5;color:var(--tdd);transform:scale(1.02)}
+.seg2 button[data-r=Diagnosen][aria-pressed=true]{border-color:#7b55c7;background:#f1ebfc;color:#5b34a6}
+.coms{list-style:none;margin:0;padding:0;display:grid;gap:10px}.coms li{display:flex;gap:10px}.coms p{margin:2px 0 0;white-space:pre-wrap}.coms small{color:var(--soft)}
+.cin{display:flex;gap:8px;margin-top:10px;align-items:flex-end}.cin textarea{flex:1;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;font:inherit;font-size:15px;resize:vertical}
+.artbox{border:1px solid #cdeae5;background:#f3fbfa;border-radius:12px;padding:12px;display:grid;gap:8px;margin:14px 0 20px}.artbox .ah{display:flex;gap:8px;align-items:center}
+.lnk2{background:none;border:0;color:var(--tdd);font-weight:700;text-align:left;padding:4px 0;min-height:34px}
+#dropOv{position:fixed;inset:0;z-index:80;background:rgba(0,122,120,.88);display:grid;place-items:center;color:#fff;text-align:center;animation:bIn .2s}
+#dropOv>div{border:3px dashed rgba(255,255,255,.7);border-radius:24px;padding:48px 60px;display:grid;gap:6px}#dropOv b{font-size:26px;font-family:var(--hf);text-transform:uppercase}
+.at .tagd{font-size:12px;min-height:0;padding:3px 9px;border-radius:99px;font-weight:600}
+@media(max-width:700px){.xl{display:none}.agrid{grid-template-columns:1fr}.ag h2{font-size:23px}#rtabs button{font-size:14px;gap:4px}.tabs .tc{padding:1px 6px}}
+
 /* Bewegung: weich, federnd, nie im Weg */
 :root{--spring:cubic-bezier(.3,1.35,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
 .btn,.hbtn,.chip,.pill,.tabs button,.ib,.card,.mi .mw,#mini button,#hmenu button{transition:transform .18s var(--ease),background-color .2s,color .2s,box-shadow .2s,border-color .2s}
@@ -330,8 +376,8 @@ dialog[open]::backdrop{animation:bIn .25s ease}
      <div id="hmenu" hidden>
       <div class="hm-who" id="who"></div>
       <div class="hm-h">Werkzeuge</div>
-      <button class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Heftplanung</button>
-      <button disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Redaktionstool<span class="soon">bald</span></button>
+      <button id="mPlan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Heftplanung</button>
+      <button id="mRed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Redaktion · Artikelpool</button>
       <div class="hm-h">Ausgaben</div>
       <button id="bIssue" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Neue Ausgabe anlegen</button>
       <button id="bDates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Termine dieser Ausgabe</button>
@@ -346,13 +392,18 @@ dialog[open]::backdrop{animation:bIn .25s ease}
    <div class="kpi"><div class="n" id="kFehlt">–</div><div class="l">Material fehlt</div></div>
    <div class="kpi"><div class="n" id="kSeiten">–</div><div class="l">Anzeigenseiten</div></div>
   </div>
+  <div class="kpis" id="rk">
+   <div class="kpi"><div class="plak rp">Artikelpool <span id="rkNew" hidden></span></div><div class="n" id="rkFrei">–</div><div class="l">verfügbar</div></div>
+   <div class="kpi"><div class="n" id="rkPlan">–</div><div class="l">eingeplant</div></div>
+   <div class="kpi"><div class="n" id="rkUsed">–</div><div class="l">verwendet</div></div>
+  </div>
  </div>
  <svg class="wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34 C220,4 420,6 640,27 C860,48 1080,52 1440,18 L1440,54 L0,54 Z"/></svg>
 </header>
 
 <main>
  <div id="ro" hidden>Du kannst diese Planung ansehen, aber nicht bearbeiten. Bitte den Admin um Zugang.</div>
- <div class="bar1">
+ <div class="bar1" id="pbar1">
   <div class="tabs" role="tablist"><span class="ind" aria-hidden="true"></span>
    <button role="tab" id="tList" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Liste</button>
    <button role="tab" id="tBoard" data-v="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>Board</button>
@@ -364,6 +415,18 @@ dialog[open]::backdrop{animation:bIn .25s ease}
    <button class="btn ghost" id="bFilt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter<span id="fCnt"></span></button>
    <button class="btn ghost" id="bCols" title="Spalten und Bereiche anpassen">Spalten</button>
    <button class="btn" id="bAdd">+ Eintrag</button>
+  </div>
+ </div>
+ <div class="bar1" id="rbar">
+  <div class="tabs" role="tablist" id="rtabs"><span class="ind" aria-hidden="true"></span>
+   <button role="tab" data-at="frei">Verfügbar <b class="tc"></b></button>
+   <button role="tab" data-at="plan">Eingeplant <b class="tc"></b></button>
+   <button role="tab" data-at="used">Verwendet <b class="tc"></b></button>
+  </div>
+  <div class="tools">
+   <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="aq" placeholder="Artikel suchen" aria-label="Artikel suchen"></label>
+   <select class="sel" id="aRub" aria-label="Rubrik"></select>
+   <button class="btn" id="aAdd" style="white-space:nowrap">+ Artikel<span class="xl">&nbsp;hochladen</span></button>
   </div>
  </div>
  <div class="chips" id="chips"></div>
@@ -389,6 +452,19 @@ dialog[open]::backdrop{animation:bIn .25s ease}
  <div style="display:flex;gap:10px"><button type="button" class="btn ghost" id="fReset" style="flex:1;justify-content:center">Zurücksetzen</button><button class="btn" value="ok" style="flex:1;justify-content:center">Fertig</button></div>
 </form></dialog>
 <aside id="drawer" aria-label="Details" aria-hidden="true"></aside>
+<div id="dropOv" hidden><div><div class="big">📄</div><b>Loslassen zum Hochladen</b><span>Die Dateien landen im Artikelpool</span></div></div>
+<dialog id="dArt"><form method="dialog" id="fArt">
+ <h3>Artikel hochladen</h3>
+ <label class="dz" id="aDz"><input type="file" id="aFiles" multiple hidden><span class="big">⬆</span><b>Dateien hierher ziehen</b><span>oder tippen zum Auswählen (Word, PDF, Bilder)</span></label>
+ <p class="hn" id="aFilesNote" hidden>Dateien hochladen geht auf vitalis-magazin.com/heftplanung. Hier kannst du den Artikel trotzdem anlegen.</p>
+ <div class="fl2" id="aPick"></div>
+ <label class="f">Titel<input id="aTitle" autocomplete="off" placeholder="z. B. Gesund durch den Winter"></label>
+ <div class="f"><span>Rubrik</span><div class="seg2" id="aRubSeg"><button type="button" data-r="Informativ" aria-pressed="false">Informativ</button><button type="button" data-r="Diagnosen" aria-pressed="false">Diagnosen</button></div><input type="hidden" id="aRubV"><small class="hn" id="aRubMsg" hidden style="color:#c8381f">Bitte eine Rubrik wählen.</small></div>
+ <label class="f" id="aSaiW" hidden>Passt zur Ausgabe (Saison)<select id="aSai"><option value=""></option><option>Frühling</option><option>Sommer</option><option>Herbst</option><option>Winter</option><option>Ganzjährig</option></select></label>
+ <label class="f">Notiz (optional)<textarea id="aNote" rows="2" placeholder="z. B. Bilder kommen noch"></textarea></label>
+ <label class="f">Ausgabe (optional)<select id="aIss"></select></label>
+ <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" value="x" formnovalidate>Abbrechen</button><button class="btn" value="ok" id="aSave">Hochladen</button></div>
+</form></dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo">Rückgängig</button></div>
 <datalist id="people"></datalist>
 
@@ -594,7 +670,16 @@ function docRef(path){const [coll,id]=path.split('/');return {id,
  async delete(){ok(await sb.from('docs').delete().eq('coll',coll).eq('id',id));if(cache[coll]){cache[coll].delete(id);emit(coll)}}}}
 const db={collection:c=>({onSnapshot(next,err){(subs[c]||(subs[c]=new Set())).add(next);if(loaded[c])emit(c);else load(c,err);live();return()=>subs[c].delete(next)},doc:id=>docRef(c+'/'+(id||rid()))}),doc:docRef};
 const userApi={id:async()=>ME,can:async()=>true,profiles:async ids=>{const o={};ids.forEach(i=>{const m=members.find(x=>x.email===i);o[i]={name:i===CFG.team?'Team':m?(m.name||m.email):(String(i).includes('@')?i:'Teammitglied')}});return o}};
-window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?userApi:null}};
+/* Dateien (Supabase Storage, Bucket „artikel“) */
+const BUCKET='artikel';
+const filesApi={
+ async upload(file,prefix){const base=String(file.name||'datei').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^\w.\-]+/g,'_').slice(-80);
+  const path=`${prefix}/${Date.now().toString(36)}-${base}`;
+  const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+  if(error){if(/bucket not found|not found/i.test(error.message||''))throw new Error('Der Dateispeicher ist noch nicht eingerichtet (SQL-Skript 3 ausführen).');throw error}return path},
+ async url(path,download){const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,3600,download?{download}:undefined);if(error)throw error;return data.signedUrl},
+ async remove(paths){const {error}=await sb.storage.from(BUCKET).remove(paths);if(error)throw error}};
+window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?userApi:n==='files'?filesApi:null}};
 
 /* ---------- Zugang & Team (Admin) ---------- */
 async function refreshMembers(){const {data}=await sb.from('members').select('email,name,role').order('created_at');members=data||members;
@@ -812,9 +897,112 @@ function statsView(){
  <p class="hint">Die Auswertung wird mit jeder Ausgabe genauer. Für Kunden, die schon vor dieser Planung dabei waren, die Spalte „Kunde seit (Heft)“ ausfüllen. Seiten und Umsatz ergeben sich aus dem Format (Preise laut Mediadaten, netto). Für einen Sonderpreis einfach einen eigenen Betrag bei „Preis“ eintragen. Ältere Ausgaben ohne Format zählen noch mit 0 €.</p>`;
 }
 
+/* ================= Redaktionstool: Artikelpool ================= */
+const RUB=['Informativ','Diagnosen'],SAIS=['Frühling','Sommer','Herbst','Winter','Ganzjährig'];
+let mode='plan',arts=[],files=null,openArt=null,aTab='frei',aq='',aRub='';
+try{mode=localStorage.getItem('vh-mode')||'plan';aTab=localStorage.getItem('vh-atab')||'frei'}catch(e){}
+const rbCls=r=>'rb-'+String(r||'').toLowerCase().replace(/[^a-z]/g,'');
+const issSorted=()=>issues.slice().sort((a,b)=>(b.year-a.year)||(b.nr-a.nr));
+const issName=id=>{const x=issues.find(y=>y.id===id);return x?`#${x.nr} · ${x.season} ${x.year}`:'?'};
+function issDone(id){const x=issues.find(y=>y.id===id);if(!x)return false;const er=x.dates&&x.dates.er;if(er)return dayDiff(er)<=0;const s=issSorted();return !!s[0]&&s[0].id!==x.id}
+const nextIss=()=>issSorted().filter(x=>!issDone(x.id)).pop();
+const aState=a=>!a.issue?'frei':issDone(a.issue)?'used':'plan';
+const NC={};
+function nmOf(e){if(!e)return'';if(e===me)return NC[e]||'dir';if(!(e in NC)){NC[e]=null;if(user)user.profiles([e]).then(r=>{NC[e]=(r&&r[e]&&r[e].name)||'Teammitglied';render()}).catch(()=>{NC[e]='Teammitglied'})}return NC[e]||''}
+if(typeof window!=='undefined')setTimeout(()=>{if(user&&me)user.profiles([me]).then(r=>{if(r&&r[me])NC[me]=r[me].name}).catch(()=>{})},1500);
+const fsz=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function fIco(n){const x=String(n).split('.').pop().toLowerCase();const k=/^docx?$|^odt$|^rtf$|^pages$/.test(x)?['W','#2b5797']:x==='pdf'?['PDF','#c8381f']:/^(jpe?g|png|gif|webp|heic|tiff?)$/.test(x)?['BILD','#1f8a50']:['DATEI','#6b7c7c'];return `<span class="fi" style="--f:${k[1]}">${k[0]}</span>`}
+const isNew=a=>a.by&&a.by!==me&&!(a.seen&&a.seen[me]);
+function issOpts(sel,emptyTxt){return `<option value="">${esc(emptyTxt||'Noch keiner Ausgabe zugeordnet')}</option>`+issSorted().map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>Ausgabe #${esc(x.nr)} · ${esc(x.season)} ${esc(x.year)}${issDone(x.id)?' (erschienen)':''}</option>`).join('')}
+const eigSec=()=>(cfg.sections.find(s=>s.id==='eigen')||cfg.sections.find(s=>s.id!=='anzeigen')||cfg.sections[0]||{}).id;
+
+function artCard(a){const st=aState(a),fs=a.files||[],nx=nextIss();
+ const fit=st==='frei'&&a.rubrik==='Informativ'&&nx&&a.saison===nx.season;
+ return `<article class="ac" data-art="${esc(a.id)}" tabindex="0">
+ <div class="at"><span class="rb ${rbCls(a.rubrik)}">${esc(a.rubrik||'Ohne Rubrik')}</span>${a.rubrik==='Informativ'&&a.saison?`<span class="tagd">${esc(a.saison)}</span>`:''}${fit?`<span class="fit">passt zu #${esc(nx.nr)}</span>`:''}${isNew(a)?'<span class="neu">Neu</span>':''}</div>
+ <h4>${esc(a.title||'Ohne Titel')}</h4>
+ <div class="af">${fs.length?`${fIco(fs[fs.length-1].n)}<span>${esc(fs[fs.length-1].n)}</span>${fs.length>1?`<b>+${fs.length-1}</b>`:''}`:'<span class="mut">Noch keine Datei</span>'}</div>
+ ${a.notiz?`<div class="an">${esc(a.notiz)}</div>`:''}
+ <div class="am">${av(nmOf(a.by))}<span>${esc(nmOf(a.by))}${a.at?' · '+esc(rel(a.at)):''}</span>${(a.com||[]).length?`<span class="cc" title="Kommentare">💬 ${(a.com||[]).length}</span>`:''}</div>
+ ${st==='used'?`<div class="ai used">✓ Erschienen in Ausgabe ${esc(issName(a.issue))}</div>`:`<select class="ai" data-assign="${esc(a.id)}" aria-label="Ausgabe zuordnen" ${canWrite?'':'disabled'}>${issOpts(a.issue,'Ausgabe zuordnen …')}</select>`}
+</article>`}
+
+function artView(){
+ const L=arts.filter(a=>aState(a)===aTab).filter(a=>!aRub||(aRub.includes('|')?(a.rubrik+'|'+(a.saison||''))===aRub:a.rubrik===aRub))
+  .filter(a=>!aq||[a.title,a.notiz,a.rubrik,a.saison,...(a.files||[]).map(f=>f.n)].join(' ').toLowerCase().includes(aq));
+ if(!arts.length)return `<div class="aempty"><div class="big">📄</div><h3>Noch keine Artikel</h3><p>Hier landen alle Berichte zentral – statt per E-Mail oder Ausdruck.<br>Einfach eine Datei hierher ziehen oder auf den Button tippen.</p>${canWrite?'<button class="btn" data-aadd>+ Ersten Artikel hochladen</button>':''}</div>`;
+ if(!L.length)return `<div class="empty">${aq||aRub?'Keine Artikel passen zum Filter.':aTab==='frei'?'Gerade sind alle Artikel eingeplant. 🎉':aTab==='plan'?'Noch nichts eingeplant. Unter „Verfügbar“ einen Artikel einer Ausgabe zuordnen.':'Noch kein Artikel erschienen.'}</div>`;
+ let groups;
+ if(aTab==='frei')groups=RUB.concat(['']).map(r=>({h:r||'Ohne Rubrik',L:L.filter(a=>(a.rubrik||'')===r).sort((x,y)=>String(y.at).localeCompare(String(x.at)))})).filter(g=>g.L.length);
+ else{const ids=[...new Set(L.map(a=>a.issue))];const s=issSorted().map(x=>x.id);ids.sort((x,y)=>aTab==='plan'?s.indexOf(y)-s.indexOf(x):s.indexOf(x)-s.indexOf(y));
+  groups=ids.map(id=>({h:'Ausgabe '+issName(id),L:L.filter(a=>a.issue===id)}))}
+ return groups.map(g=>`<section class="ag"><h2>${esc(g.h)} <small>${g.L.length} ${g.L.length===1?'Artikel':'Artikel'}</small></h2><div class="agrid">${g.L.map(artCard).join('')}</div></section>`).join('');
+}
+function redHead(){
+ const c={frei:0,plan:0,used:0};arts.forEach(a=>c[aState(a)]++);
+ $('#rkFrei').textContent=c.frei;$('#rkPlan').textContent=c.plan;$('#rkUsed').textContent=c.used;
+ const nw=arts.filter(isNew).length;$('#rkNew').textContent=nw?`${nw} neu`:'';$('#rkNew').hidden=!nw;
+ document.querySelectorAll('#rtabs [data-at]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.at===aTab);b.querySelector('b').textContent=c[b.dataset.at]});
+ const r=$('#aRub');if(!r.dataset.f){r.dataset.f=1;r.innerHTML='<option value="">Alle Rubriken</option><option>Diagnosen</option><optgroup label="Informativ"><option value="Informativ">Informativ – alle</option>'+SAIS.map(s=>`<option value="Informativ|${s}">Informativ – ${s}</option>`).join('')+'</optgroup>'}
+ $('#aAdd').hidden=!canWrite;moveInd();
+}
+function setMode(m){mode=m;save('vh-mode',m);closeDrawer();document.body.classList.toggle('red',m==='red');$('#mPlan').classList.toggle('on',m==='plan');$('#mRed').classList.toggle('on',m==='red');
+ $('.brand h1').textContent=m==='red'?'Redaktion':'Heftplanung';animKey='';render();scrollTo({top:0,behavior:'smooth'})}
+
+/* Artikel-Detail */
+async function artDrawer(id){
+ const a=arts.find(x=>x.id===id),d=$('#drawer');if(!a){closeDrawer();return}
+ openArt=id;openId=null;
+ const ae=document.activeElement;if(ae&&d.contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)){pending=true;return}
+ const st=aState(a),fs=(a.files||[]).slice().reverse(),dis=canWrite?'':'disabled',A=`data-aid="${esc(a.id)}"`;
+ d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600;color:var(--tdd)">Artikelpool · ${st==='frei'?'Verfügbar':st==='plan'?'Eingeplant':'Verwendet'}</span><button class="ib" id="dClose" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <h3>${esc(a.title||'Ohne Titel')}</h3><div class="upd">Hochgeladen von ${esc(nmOf(a.by))} · ${esc(fmtT(a.at))}</div>
+ <div style="display:grid;gap:12px;margin:18px 0 24px">
+  <label class="f">Titel<input ${A} data-ac="title" value="${esc(a.title||'')}" ${dis}></label>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="f">Rubrik<select ${A} data-ac="rubrik" ${dis}>${RUB.map(r=>`<option ${r===a.rubrik?'selected':''}>${r}</option>`).join('')}</select></label>
+  ${a.rubrik==='Informativ'?`<label class="f">Saison<select ${A} data-ac="saison" ${dis}><option value=""></option>${SAIS.map(s=>`<option ${s===a.saison?'selected':''}>${s}</option>`).join('')}</select></label>`:'<span></span>'}</div>
+  <label class="f">Ausgabe<select data-assign="${esc(a.id)}" ${dis}>${issOpts(a.issue)}</select>${a.issue?`<small class="hn">${st==='used'?'Diese Ausgabe ist erschienen – der Artikel gilt als verwendet.':'Steht in der Heftplanung dieser Ausgabe unter „Eigene Inhalte“.'}</small>`:''}</label>
+  <label class="f">Notiz<textarea rows="3" ${A} data-ac="notiz" ${dis} placeholder="z. B. Hinweise für Julia">${esc(a.notiz||'')}</textarea></label>
+ </div>
+ <h3 style="font-size:24px;margin-bottom:8px">Dateien</h3>
+ <div class="fl2">${fs.map((f,k)=>`<div class="fr ${k===0?'cur':''}">${fIco(f.n)}<div class="fn"><b>${esc(f.n)}</b><small>${esc(fsz(f.s||0))} · ${esc(nmOf(f.by))} · ${esc(fmtT(f.at))}${k===0&&fs.length>1?' · <span class="nv">neueste</span>':''}</small></div>
+  <button class="btn ghost sm" data-afile="${esc(f.p)}" data-n="${esc(f.n)}">Öffnen</button>${canWrite?`<button class="ib del" data-afdel="${esc(f.p)}" data-aid="${esc(a.id)}" aria-label="Datei löschen" title="Datei löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`:''}</div>`).join('')||'<div class="mut" style="padding:8px 0">Noch keine Datei.</div>'}</div>
+ ${canWrite?(files?`<label class="btn ghost up">+ Datei oder neue Fassung hochladen<input type="file" multiple hidden data-aup="${esc(a.id)}"></label>`:'<p class="hn">Dateien hochladen geht auf vitalis-magazin.com/heftplanung.</p>'):''}
+ <h3 style="font-size:24px;margin:26px 0 8px">Kommentare</h3>
+ <ul class="coms">${(a.com||[]).map(c=>`<li>${av(nmOf(c.who))}<div><b>${esc(nmOf(c.who))}</b> <small>${esc(rel(c.at))}</small><p>${esc(c.t)}</p></div></li>`).join('')||'<li class="mut">Noch keine Kommentare.</li>'}</ul>
+ ${canWrite?`<div class="cin"><textarea id="aCom" rows="2" placeholder="z. B. Bitte um 1.000 Zeichen kürzen"></textarea><button class="btn" data-acom="${esc(a.id)}">Senden</button></div>`:''}
+ ${canWrite?`<div class="row" style="margin-top:26px;justify-content:flex-start"><button class="btn warn" data-ardel="${esc(a.id)}">Artikel löschen</button></div>`:''}`;
+ d.classList.add('open');d.setAttribute('aria-hidden','false');
+ if(isNew(a))db.doc('articles/'+id).update({seen:{[me]:true}}).catch(()=>{});
+}
+async function uploadFiles(id,list){
+ if(!files||!list.length)return [];const out=[];
+ for(let k=0;k<list.length;k++){const f=list[k];sv(`Lädt hoch … ${k+1}/${list.length}`);
+  try{const p=await files.upload(f,id);out.push({p,n:f.name,s:f.size,t:f.type||'',at:new Date().toISOString(),by:me||''})}catch(e){console.error(e);sv('Hochladen fehlgeschlagen','bad');toast(`„${f.name}“ konnte nicht hochgeladen werden.`)}}
+ return out}
+async function assignArt(aid,iss){
+ const a=arts.find(x=>x.id===aid);if(!a)return;iss=iss||'';if((a.issue||'')===iss)return;
+ const it=a.item&&items.find(x=>x.id===a.item);let item=a.item||'';
+ if(it){if(iss)await safe(db.doc('items/'+it.id).update({issue:iss,...stamp()}));else{await safe(db.doc('items/'+it.id).delete());item=''}}
+ else if(iss){const sec=eigSec(),ref=db.collection('items').doc(),o=Math.max(0,...items.filter(i=>i.issue===iss&&i.section===sec).map(i=>i.o||0))+1;
+  await safe(ref.set({issue:iss,section:sec,name:a.title||'Artikel',status:'arbeit',o,cid:'art-'+a.id,art:a.id,v:{},log:[{at:new Date().toISOString(),who:me||'',to:'arbeit',via:'app',note:'aus dem Artikelpool eingeplant'}],...stamp()}));item=ref.id}
+ await safe(db.doc('articles/'+aid).update({issue:iss,item,...stamp()}));
+ if(iss){toast(`„${a.title}“ ist für Ausgabe ${issName(iss)} eingeplant`);const el=document.querySelector(`[data-art="${CSS.escape(aid)}"]`);if(el&&!issDone(iss))celebrateAt(el)}
+ else toast(`„${a.title}“ ist wieder verfügbar`);
+}
+async function openFile(p,n){const w=window.open('','_blank');try{const u=await files.url(p);if(w)w.location=u;else location.href=u}catch(e){if(w)w.close();toast('Datei konnte nicht geöffnet werden.')}}
+
+/* Neuer Artikel */
+let pick=[];
+function openArtNew(list){pick=[...(list||[])];const f=$('#fArt');f.reset();$('#aRubV').value='';document.querySelectorAll('#aRubSeg button').forEach(b=>b.setAttribute('aria-pressed','false'));$('#aSaiW').hidden=true;
+ $('#aIss').innerHTML=issOpts('','Erst mal nur in den Pool');$('#aFilesNote').hidden=!!files;$('#aDz').hidden=!files;
+ if(pick.length&&!$('#aTitle').value)$('#aTitle').value=pick[0].name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
+ pickList();$('#dArt').showModal();setTimeout(()=>$('#aTitle').focus(),60)}
+function pickList(){$('#aPick').innerHTML=pick.map((f,k)=>`<div class="fr">${fIco(f.name)}<div class="fn"><b>${esc(f.name)}</b><small>${esc(fsz(f.size))}</small></div><button type="button" class="ib" data-unpick="${k}" aria-label="Entfernen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
+
 /* ---------- Animationen ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-function moveInd(){const t=$('.tabs'),b=t&&t.querySelector('button[aria-selected=true]'),ind=t&&t.querySelector('.ind');if(!b||!ind)return;ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`}
+function moveInd(){document.querySelectorAll('.tabs').forEach(t=>{const b=t.querySelector('button[aria-selected=true]'),ind=t.querySelector('.ind');if(!b||!ind||!b.offsetWidth)return;ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`})}
 addEventListener('resize',()=>moveInd());
 const COLS=['#00af9d','#7fe6d6','#ffd23f','#ff6b6b','#4dabf7','#8cc587','#ffa801'];
 function confetti(x,y,n){if(RM.matches)return;n=n||26;for(let k=0;k<n;k++){const d=document.createElement('i');const sz=6+Math.random()*6;
@@ -823,7 +1011,7 @@ function confetti(x,y,n){if(RM.matches)return;n=n||26;for(let k=0;k<n;k++){const
  d.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+200}px)) rotate(${Math.random()*720-360}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>d.remove()}}
 function celebrateAt(el){let x=innerWidth/2,y=innerHeight/2;if(el&&el.getBoundingClientRect){const r=el.getBoundingClientRect();if(r.width){x=r.left+Math.min(r.width,160)/2;y=r.top+r.height/2}}confetti(x,y);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
 let animKey='',popId=null,popT=0,lastNum={};
-function animIn(){if(RM.matches)return;const els=[...document.querySelectorAll('#view .mi,#view .tw tbody tr,#view .kc,#view .card,#view .grp,#view .col')].slice(0,40);els.forEach((e,k)=>{e.style.animationDelay=Math.min(k*22,500)+'ms';e.classList.add('ain')})}
+function animIn(){if(RM.matches)return;const els=[...document.querySelectorAll('#view .mi,#view .tw tbody tr,#view .kc,#view .card,#view .grp,#view .col,#view .ac')].slice(0,40);els.forEach((e,k)=>{e.style.animationDelay=Math.min(k*22,500)+'ms';e.classList.add('ain')})}
 function countUp(el,to,fmt){const from=lastNum[el.id];lastNum[el.id]=to;if(from===undefined||from===to||RM.matches){return false}
  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
  if(Number.isInteger(from)&&Number.isInteger(to)){const t0=performance.now(),D=450;const st=()=>{const q=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-q,3);fmt(Math.round(from+(to-from)*e));if(q<1)requestAnimationFrame(st)};st();return true}return false}
@@ -831,6 +1019,8 @@ function render(){
  const ae=document.activeElement;
  if(ae&&ae.closest&&ae.closest('#view,#drawer')&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)){pending=true;head();return}
  pending=false;head();
+ document.body.classList.toggle('red',mode==='red');
+ if(mode==='red'){redHead();$('#view').innerHTML=artView();const k='red|'+aTab;if(k!==animKey){animKey=k;animIn()}if(openArt)artDrawer(openArt);return}
  if(!cur){$('#view').innerHTML=`<div class="empty">Noch keine Ausgabe angelegt.${canWrite?' Oben mit „+ Neue Ausgabe“ die erste anlegen.':''}</div>`;return}
  $('#view').innerHTML=view==='list'?listView():view==='board'?boardView():statsView();
  const k=view+'|'+cur;if(k!==animKey){animKey=k;animIn()}
@@ -874,6 +1064,7 @@ async function delItem(id){
  const i=items.find(x=>x.id===id);if(!i)return;
  const copy=JSON.parse(JSON.stringify(i));delete copy.id;
  closeDrawer();await safe(db.doc('items/'+id).delete());
+ if(i.art&&arts.some(a=>a.id===i.art&&a.item===id))safe(db.doc('articles/'+i.art).update({issue:'',item:''}));
  toast(`„${i.name}“ gelöscht`,()=>safe(db.doc('items/'+id).set(copy)));
 }
 /* einmalig: Format/Preis/Rechnung-Spalten ergänzen */
@@ -913,6 +1104,7 @@ async function drawer(id){
  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600;color:var(--tdd)">${esc(sec.name)} · Ausgabe #${esc(issNr(i.issue))}</span><button class="ib" id="dClose" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <h3>${esc(i.name)}</h3><div class="upd">Zuletzt geändert ${esc(rel(i.upd))}</div>
  <div class="stbtns">${ST.map(s=>`<button class="pill s-${s.id}" data-dset="${s.id}" ${canWrite?'':'disabled'} aria-pressed="${s.id===stOk(i.status)}"><span class="d"></span>${s.n}</button>`).join('')}</div>
+ ${i.art?(()=>{const a=arts.find(x=>x.id===i.art);if(!a)return'';const fs=(a.files||[]).slice().reverse();return `<div class="artbox"><div class="ah"><span class="rb ${rbCls(a.rubrik)}">${esc(a.rubrik||'')}</span><b>Artikel aus der Redaktion</b></div>${fs.slice(0,3).map(f=>`<div class="fr">${fIco(f.n)}<div class="fn"><b>${esc(f.n)}</b><small>${esc(nmOf(f.by))} · ${esc(rel(f.at))}</small></div>${files?`<button class="btn ghost sm" data-afile="${esc(f.p)}" data-n="${esc(f.n)}">Öffnen</button>`:''}</div>`).join('')}<button class="lnk2" data-goart="${esc(a.id)}">Im Artikelpool öffnen →</button></div>`})():''}
  <div style="display:grid;gap:12px;margin-bottom:24px">${(sec.cols||[]).map(c=>{
    const val=v[c.id]??'',a=`data-id="${esc(i.id)}" data-c="${esc(c.id)}" ${canWrite?'':'disabled'}`;
    if(c.type==='check')return `<label style="display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px"><input type="checkbox" ${a} ${val?'checked':''} style="width:20px;height:20px;accent-color:#009997">${esc(c.name)}</label>`;
@@ -926,7 +1118,7 @@ async function drawer(id){
  ${canWrite?`<div class="row" style="margin-top:26px;justify-content:flex-start"><button class="btn warn" data-del="${esc(i.id)}">Eintrag löschen</button></div>`:''}`;
  d.classList.add('open');d.setAttribute('aria-hidden','false');
 }
-function closeDrawer(){if(!openId)return;openId=null;const d=$('#drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true')}
+function closeDrawer(){if(!openId&&!openArt)return;openId=null;openArt=null;const d=$('#drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true')}
 
 /* ---------- Ereignisse ---------- */
 /* Wischen zum Löschen (Handy) */
@@ -982,9 +1174,64 @@ document.addEventListener('keydown',e=>{
  const c=e.target.closest&&e.target.closest('[data-card]');if(c&&e.key==='Enter')return drawer(c.dataset.card);
  if(e.key==='Enter'&&e.target.matches('td input[type=text],td input[type=email],td input[type=number]'))return e.target.blur();
  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
- if(e.key==='/'){e.preventDefault();$('#q').focus()}
- else if((e.key==='n'||e.key==='N')&&canWrite){e.preventDefault();openAdd()}
+ if(e.key==='/'){e.preventDefault();$(mode==='red'?'#aq':'#q').focus()}
+ else if((e.key==='n'||e.key==='N')&&canWrite){e.preventDefault();mode==='red'?openArtNew():openAdd()}
 });
+/* Redaktion: Ereignisse */
+document.body.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('#mPlan')){setMode('plan');return}
+ if(b=t.closest('#mRed')){setMode('red');return}
+ if(b=t.closest('#rtabs [data-at]')){aTab=b.dataset.at;save('vh-atab',aTab);animKey='';render();return}
+ if(t.closest('#aAdd,[data-aadd]')){openArtNew();return}
+ if(b=t.closest('[data-afile]')){openFile(b.dataset.afile,b.dataset.n);return}
+ if(b=t.closest('[data-afdel]')){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.style.color='#c8381f';b.style.background='#fde7e2';b.title='Nochmal tippen zum Löschen';toast('Zum Löschen nochmal auf den Papierkorb tippen');return}
+  const a=arts.find(x=>x.id===b.dataset.aid);if(!a)return;const p=b.dataset.afdel;safe(db.doc('articles/'+a.id).update({files:(a.files||[]).filter(f=>f.p!==p),...stamp()})).then(okk=>{if(okk&&files)files.remove([p]).catch(()=>{})});return}
+ if(b=t.closest('[data-acom]')){const v=$('#aCom').value.trim();if(!v)return;const a=arts.find(x=>x.id===b.dataset.acom);if(!a)return;
+  $('#aCom').value='';safe(db.doc('articles/'+a.id).update({com:(a.com||[]).concat([{at:new Date().toISOString(),who:me||'',t:v}])}));return}
+ if(b=t.closest('[data-ardel]')){const a=arts.find(x=>x.id===b.dataset.ardel);if(!a)return;
+  if(!confirm(`„${a.title}“ mit allen Dateien endgültig löschen?`))return;
+  (async()=>{closeDrawer();if(a.item&&items.some(i=>i.id===a.item))await safe(db.doc('items/'+a.item).delete());
+   if(await safe(db.doc('articles/'+a.id).delete())){if(files&&(a.files||[]).length)files.remove(a.files.map(f=>f.p)).catch(()=>{});toast(`„${a.title}“ gelöscht`)}})();return}
+ if(b=t.closest('[data-goart]')){setMode('red');setTimeout(()=>artDrawer(b.dataset.goart),50);return}
+ if(b=t.closest('[data-unpick]')){pick.splice(+b.dataset.unpick,1);pickList();return}
+ if(b=t.closest('#aRubSeg button')){$('#aRubV').value=b.dataset.r;document.querySelectorAll('#aRubSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#aSaiW').hidden=b.dataset.r!=='Informativ';
+  if(b.dataset.r==='Informativ'&&!$('#aSai').value){const nx=nextIss();if(nx)$('#aSai').value=nx.season}return}
+ if(t.closest('select,input,textarea,label'))return;
+ if(b=t.closest('[data-art]')){artDrawer(b.dataset.art);return}
+});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-art]');if(c&&e.key==='Enter'&&e.target===c)artDrawer(c.dataset.art)});
+document.body.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.assign){assignArt(t.dataset.assign,t.value);return}
+ if(t.dataset.ac&&t.dataset.aid){const a=arts.find(x=>x.id===t.dataset.aid);if(!a)return;const c=t.dataset.ac,v=t.value.trim?t.value.trim():t.value;if((a[c]||'')===v)return;
+  const patch={[c]:v,...stamp()};if(c==='rubrik'&&v!=='Informativ')patch.saison='';
+  safe(db.doc('articles/'+a.id).update(patch));if(c==='title'&&a.item&&items.some(i=>i.id===a.item)&&v)safe(db.doc('items/'+a.item).update({name:v,...stamp()}));return}
+ if(t.dataset.aup){const id=t.dataset.aup,list=[...t.files];t.value='';(async()=>{const nf=await uploadFiles(id,list);if(!nf.length)return;const a=arts.find(x=>x.id===id);
+  await safe(db.doc('articles/'+id).update({files:((a&&a.files)||[]).concat(nf),...stamp()}));toast(nf.length===1?`„${nf[0].n}“ hochgeladen`:`${nf.length} Dateien hochgeladen`)})();return}
+ if(t.id==='aFiles'){pick=pick.concat([...t.files]);t.value='';if(!$('#aTitle').value&&pick[0])$('#aTitle').value=pick[0].name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');pickList();return}
+ if(t.id==='aRub'){aRub=t.value;render();return}
+});
+$('#aq').addEventListener('input',e=>{aq=e.target.value.trim().toLowerCase();render()});
+$('#fArt').addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value!=='ok')return;e.preventDefault();
+ const title=$('#aTitle').value.trim(),rub=$('#aRubV').value;
+ if(!title){$('#aTitle').focus();return}if(!rub){$('#aRubMsg').hidden=false;return}$('#aRubMsg').hidden=true;
+ const btn=$('#aSave');btn.disabled=true;btn.textContent='Lädt hoch …';
+ try{const ref=db.collection('articles').doc();const fl=await uploadFiles(ref.id,pick);
+  if(pick.length&&!fl.length){return}
+  const now=new Date().toISOString();
+  const ok=await safe(ref.set({title,rubrik:rub,saison:rub==='Informativ'?$('#aSai').value:'',notiz:$('#aNote').value.trim(),files:fl,by:me||'',at:now,issue:'',item:'',seen:{[me||'x']:true},com:[],...stamp()}));
+  if(!ok)return;$('#dArt').close();
+  const iss=$('#aIss').value;
+  if(iss){setTimeout(()=>assignArt(ref.id,iss),300)}else{toast(`„${title}“ liegt jetzt im Artikelpool`);confetti(innerWidth/2,innerHeight/3,30)}
+  if(aTab!=='frei'&&!iss){aTab='frei';render()}
+ }finally{btn.disabled=false;btn.textContent='Hochladen'}});
+/* Dateien irgendwo ins Fenster ziehen */
+{let dc=0;const ov=$('#dropOv');
+ addEventListener('dragenter',e=>{if(mode!=='red'||!files||!canWrite||!e.dataTransfer||![...e.dataTransfer.types].includes('Files'))return;dc++;ov.hidden=false});
+ addEventListener('dragleave',()=>{if(dc>0&&--dc===0)ov.hidden=true});
+ addEventListener('dragover',e=>{if(mode==='red'&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+ addEventListener('drop',e=>{if(mode!=='red'||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();dc=0;ov.hidden=true;if(!files||!canWrite)return;
+  const fl=[...e.dataTransfer.files];if($('#dArt').open){pick=pick.concat(fl);pickList()}else if(openArt&&e.target.closest&&e.target.closest('#drawer')){const inp=document.querySelector('[data-aup]');if(inp){const dt=new DataTransfer();fl.forEach(f=>dt.items.add(f));inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}))}}else openArtNew(fl)})}
+
 document.body.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='issSel'){cur=t.value;save('vh-issue',cur);closeDrawer();render();return}
@@ -1078,6 +1325,9 @@ $('#tundo').onclick=()=>{const f=undo;undo=null;$('#toast').classList.remove('on
  const err=e=>{console.error(e);clearTimeout(timer);const l=$('#loading');if(l)l.textContent='Die Planung konnte nicht geladen werden.'};
  db.collection('issues').onSnapshot(s=>{issues=s.docs.map(d=>({id:d.id,...d.data()}));got.i=1;done()},err);
  db.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));got.it=1;done()},err);
+ try{files=await claude.use('files')}catch(e){files=null}
+ db.collection('articles').onSnapshot(s=>{arts=s.docs.map(d=>({id:d.id,...d.data()}));if(got.i&&got.it&&got.c)render()},e=>console.error(e));
+ if(mode==='red'){$('#mPlan').classList.remove('on');$('#mRed').classList.add('on');$('.brand h1').textContent='Redaktion'}
  db.doc('config/main').onSnapshot(s=>{const d=s.exists?s.data():null;cfg={sections:d&&Array.isArray(d.sections)?JSON.parse(JSON.stringify(d.sections)):[]};got.c=1;migrate();done()},err);
 })();
 }

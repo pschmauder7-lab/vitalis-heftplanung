@@ -114,7 +114,16 @@ function docRef(path){const [coll,id]=path.split('/');return {id,
  async delete(){ok(await sb.from('docs').delete().eq('coll',coll).eq('id',id));if(cache[coll]){cache[coll].delete(id);emit(coll)}}}}
 const db={collection:c=>({onSnapshot(next,err){(subs[c]||(subs[c]=new Set())).add(next);if(loaded[c])emit(c);else load(c,err);live();return()=>subs[c].delete(next)},doc:id=>docRef(c+'/'+(id||rid()))}),doc:docRef};
 const userApi={id:async()=>ME,can:async()=>true,profiles:async ids=>{const o={};ids.forEach(i=>{const m=members.find(x=>x.email===i);o[i]={name:i===CFG.team?'Team':m?(m.name||m.email):(String(i).includes('@')?i:'Teammitglied')}});return o}};
-window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?userApi:null}};
+/* Dateien (Supabase Storage, Bucket „artikel“) */
+const BUCKET='artikel';
+const filesApi={
+ async upload(file,prefix){const base=String(file.name||'datei').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^\w.\-]+/g,'_').slice(-80);
+  const path=`${prefix}/${Date.now().toString(36)}-${base}`;
+  const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+  if(error){if(/bucket not found|not found/i.test(error.message||''))throw new Error('Der Dateispeicher ist noch nicht eingerichtet (SQL-Skript 3 ausführen).');throw error}return path},
+ async url(path,download){const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,3600,download?{download}:undefined);if(error)throw error;return data.signedUrl},
+ async remove(paths){const {error}=await sb.storage.from(BUCKET).remove(paths);if(error)throw error}};
+window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?userApi:n==='files'?filesApi:null}};
 
 /* ---------- Zugang & Team (Admin) ---------- */
 async function refreshMembers(){const {data}=await sb.from('members').select('email,name,role').order('created_at');members=data||members;
