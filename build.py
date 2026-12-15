@@ -13,7 +13,7 @@ def rep(a,b,n=1):
 rep('<!--HMACC-->','<div class="hm-h">Konto</div><button id="bAcc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg>Zugang &amp; Team</button><button id="bOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Abmelden</button>')
 rep('Bitte die Person, die sie geteilt hat, dich als „Mitwirkende“ einzuladen.','Bitte den Admin um Zugang.')
 rep("Zum Ansehen und Bearbeiten bitte bei Claude anmelden.","Bitte anmelden.")
-i=s.index('<script>')
+i=s.index('<script>',s.index('<body'))
 s=s[:i]+login+f'\n<script src="{sbjs}"></script>\n<script>\n{shim}\n</script>\n'+s[i:]
 open(D+'/app.html','w').write(s)
 

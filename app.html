@@ -10,6 +10,13 @@
 <meta name="apple-mobile-web-app-title" content="Heftplanung">
 <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/pschmauder7-lab/vitalis-heftplanung/main/icon-180.png">
 <title>Vitalis Heftplanung</title>
+<script>
+/* Läuft die App noch im eingebetteten Fenster des alten Code-Blocks? Dann direkt in die Seite wechseln (natives Scrollen, türkiser Rand am iPhone). */
+(function(){try{var P=window.parent;if(P===window||!window.frameElement||!P.document)return;
+ var h=localStorage.getItem('vh-app-cache');if(!h||h.indexOf('<html')<0)return;
+ try{var id=P.setTimeout(function(){},0);while(id--){P.clearTimeout(id);P.clearInterval(id)}}catch(e){}
+ P.__vhH=h;P.setTimeout('document.open();document.write(window.__vhH);document.close()',0);window.__vhMoving=true}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
