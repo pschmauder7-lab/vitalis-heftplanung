@@ -410,43 +410,39 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
  dialog[open]{animation:sIn .5s var(--ios)}
 }
 
-/* Deutlich sichtbare Hover-Effekte (nur mit Maus, nicht auf Touch) */
+/* Safari 26 färbt die Statusleiste nach dem body-Hintergrund: body türkis, Inhalt bleibt weiß */
 html{background-color:#00a99c}
-body{min-height:100vh;min-height:100dvh}
-#topTint{position:fixed;top:0;left:0;right:0;height:max(1px,env(safe-area-inset-top));background:#00a99c;z-index:24;pointer-events:none}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(var(--bg),var(--bg)) 0 220px/100% 100% no-repeat #00a99c}
 #mini{padding-top:env(safe-area-inset-top)}
-tbody td{transition:background-color .2s ease}
 a,button:not(:disabled),select,[data-card],[data-art],[data-open],[data-tog],[data-sort],label.dz,.cd{cursor:pointer}
+
+/* 2026: ruhige, weiche Hover-Zustände – nur mit Maus */
 @media(hover:hover){
- tbody tr:hover td{background:#eaf7f4}
- .btn:not(:disabled):hover{transform:translateY(-1px)}
- .btn:not(.ghost):not(.warn):not(:disabled):hover{background:var(--tdd);box-shadow:0 8px 22px rgba(0,122,120,.35)}
- .btn.ghost:not(:disabled):hover{background:#dbe6e6;box-shadow:0 4px 12px rgba(0,60,60,.08)}
- .chip:hover{border-color:var(--td);color:var(--tdd);background:#effaf8;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,122,120,.12)}
- .pill:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 0 0 2px rgba(0,122,120,.18),0 4px 10px rgba(0,0,0,.08)}
- .sel:hover,.srch input:not(:focus):hover{background-color:#e1eaea}
- .tabs button:not([aria-selected=true]):hover{color:var(--ink);background:rgba(255,255,255,.6)}
- .ib:hover{background:#e6eeee;color:var(--ink)}.ib.del:hover{color:#c8381f;background:#fde7e2}
- td input:not([readonly]):hover,td select:hover{border-color:#b9d9d4;background:#fff}
- .card:hover{border-color:#b9e3dc}
- .ac:hover{border-color:#b9e3dc}
- .mi:hover .mw{background:#f2faf8}
- [data-sort]:hover{color:var(--tdd);text-decoration:underline;text-underline-offset:3px}
- .gh:hover{background:#f4fbfa}
- #hmenu button:hover:not(:disabled){background:#eaf6f4;transform:translateX(4px)}
- .iss select:hover{box-shadow:0 6px 18px rgba(0,0,0,.14);transform:translateY(-1px)}
- #bMenu:hover{background:rgba(255,255,255,.22)}
- .cd:hover{background:rgba(255,255,255,.28)}
- .lnk2:hover{text-decoration:underline;text-underline-offset:3px}
- .fr:hover{border-color:#b9e3dc}
+ tbody tr:hover td{background:#f6fbfa}
+ .btn:not(.ghost):not(.warn):not(:disabled):hover{filter:brightness(1.06);box-shadow:0 6px 18px -6px rgba(0,122,120,.45)}
+ .btn.ghost:not(:disabled):hover{background:#e6eded}
+ .chip:hover{background:#f3f8f8}
+ .ac:hover,.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(0,60,60,.28)}
+ .sel:hover,.srch input:not(:focus):hover{background-color:#e8efef}
+ .tabs button:not([aria-selected=true]):hover{color:var(--ink)}
+ .ib:hover{background:#eef3f3;color:var(--ink)}
+ #hmenu button:hover:not(:disabled){background:#f1f6f6}
 }
-.iss select,.gh,.fr,#hmenu button{transition:transform .25s var(--ios),box-shadow .25s,background-color .2s,border-color .2s}
+.btn,.chip,.ac,.card,.sel,.srch input,.ib,tbody td,#hmenu button,.pill{transition:transform .35s var(--ios),box-shadow .35s var(--ios),background-color .25s ease,color .25s ease,filter .25s ease}
+.btn:active,.chip:active,.pill:active,.ib:active{transform:scale(.97)}
+
+/* 2026: weiches Einblenden mit leichter Unschärfe */
+.ain{animation:ain2 .6s var(--ios) both}
+@keyframes ain2{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+::view-transition-old(root){animation:vtOut .22s ease both}
+::view-transition-new(root){animation:vtIn .38s var(--ios) both}
+@keyframes vtOut{to{opacity:0;filter:blur(4px)}}
+@keyframes vtIn{from{opacity:0;filter:blur(4px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){.kbd{display:none}.srch input{width:100%}.srch{flex:1 1 100%}.tools{width:100%}}
 </style>
 </head>
 <body>
-<div id="topTint" aria-hidden="true"></div>
 <header>
  <div class="in">
   <div class="top">
@@ -1088,6 +1084,7 @@ function pickList(){$('#aPick').innerHTML=pick.map((f,k)=>`<div class="fr">${fIc
 
 /* ---------- Animationen ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const vt=fn=>{if(document.startViewTransition&&!RM.matches){try{document.startViewTransition(fn);return}catch(e){}}fn()};
 function moveInd(){document.querySelectorAll('.tabs').forEach(t=>{const b=t.querySelector('button[aria-selected=true]'),ind=t.querySelector('.ind');if(!b||!ind||!b.offsetWidth)return;ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`})}
 addEventListener('resize',()=>moveInd());
 const COLS=['#00af9d','#7fe6d6','#ffd23f','#ff6b6b','#4dabf7','#8cc587','#ffa801'];
@@ -1251,7 +1248,7 @@ document.body.addEventListener('click',e=>{
  if(t.closest('#bIssue'))openIssue();
  else if(t.closest('#clr')){filter=null;wer='';q='';$('#q').value='';render()}
  else if(b=t.closest('[data-f]')){filter=filter===b.dataset.f?null:b.dataset.f;render()}
- else if(b=t.closest('.tabs [data-v]')){view=b.dataset.v;save('vh-view',view);render()}
+ else if(b=t.closest('.tabs [data-v]')){const v=b.dataset.v;if(v!==view)vt(()=>{view=v;save('vh-view',view);render()})}
  else if(b=t.closest('[data-tog]')){const k=b.dataset.tog;closed[k]=!closed[k];save('vh-closed',closed);b.closest('.grp').classList.toggle('closed',!!closed[k]);b.setAttribute('aria-expanded',!closed[k])}
  else if(b=t.closest('[data-sort]')){const k=b.dataset.sort;sort=sort.k===k?{k,d:-sort.d}:{k,d:(k==='name'||k==='seit')?1:-1};render()}
  else if(b=t.closest('[data-st]'))openMenu(b,b.dataset.st);
@@ -1273,9 +1270,9 @@ document.addEventListener('keydown',e=>{
 });
 /* Redaktion: Ereignisse */
 document.body.addEventListener('click',e=>{const t=e.target;let b;
- if(b=t.closest('#mPlan')){setMode('plan');return}
- if(b=t.closest('#mRed')){setMode('red');return}
- if(b=t.closest('#rtabs [data-at]')){aTab=b.dataset.at;save('vh-atab',aTab);animKey='';render();return}
+ if(b=t.closest('#mPlan')){if(mode!=='plan')vt(()=>setMode('plan'));return}
+ if(b=t.closest('#mRed')){if(mode!=='red')vt(()=>setMode('red'));return}
+ if(b=t.closest('#rtabs [data-at]')){const v=b.dataset.at;if(v!==aTab)vt(()=>{aTab=v;save('vh-atab',aTab);animKey='';render()});return}
  if(t.closest('#aAdd,[data-aadd]')){openArtNew();return}
  if(b=t.closest('[data-afile]')){openFile(b.dataset.afile,b.dataset.n);return}
  if(b=t.closest('[data-afdel]')){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.style.color='#c8381f';b.style.background='#fde7e2';b.title='Nochmal tippen zum Löschen';toast('Zum Löschen nochmal auf den Papierkorb tippen');return}
@@ -1328,7 +1325,7 @@ $('#fArt').addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value
 
 document.body.addEventListener('change',e=>{
  const t=e.target;
- if(t.id==='issSel'){cur=t.value;save('vh-issue',cur);closeDrawer();render();return}
+ if(t.id==='issSel'){const v=t.value;vt(()=>{cur=v;save('vh-issue',cur);closeDrawer();render()});return}
  if(t.id==='fWer'||t.id==='fWer2'){wer=t.value;render();return}
  if(!t.dataset||!t.dataset.c||!t.dataset.id)return;
  setField(t.dataset.id,t.dataset.c,t.type==='checkbox'?t.checked:t.value);
