@@ -18,7 +18,7 @@ const errTxt=e=>{const m=String(e&&e.message||e||'');
  return m||'Das hat nicht geklappt.'};
 
 /* ---------- Anmeldung ---------- */
-function gate(html){const g=$g('#gate');g.hidden=false;$g('#gCard').innerHTML=`<div class="lg">${$g('.brand svg')?$g('.brand svg').outerHTML:''}<b>Heftplanung</b></div>`+html;const f=g.querySelector('input:not([readonly])');if(f)setTimeout(()=>f.focus(),50)}
+function gate(html){window.__hideSplash&&window.__hideSplash();const g=$g('#gate');g.hidden=false;$g('#gCard').innerHTML=`<div class="lg">${$g('.brand svg')?$g('.brand svg').outerHTML:''}<b>Heftplanung</b></div>`+html;const f=g.querySelector('input:not([readonly])');if(f)setTimeout(()=>f.focus(),50)}
 const msg=(t,ok)=>{const m=$g('#gMsg');if(m){m.className='msg'+(ok?' ok':'');m.textContent=t;m.hidden=!t}};
 const busy=(on)=>{const b=$g('#gate form .btn');if(b){b.disabled=on;b.style.opacity=on?.6:1}};
 function showLogin(mode){
