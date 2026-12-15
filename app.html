@@ -411,7 +411,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 }
 
 /* Deutlich sichtbare Hover-Effekte (nur mit Maus, nicht auf Touch) */
-html{background:#fff}
+html{background-color:#00a99c}
+#topTint{position:fixed;top:0;left:0;right:0;height:max(1px,env(safe-area-inset-top));background:#00a99c;z-index:24;pointer-events:none}
 #mini{padding-top:env(safe-area-inset-top)}
 tbody td{transition:background-color .2s ease}
 a,button:not(:disabled),select,[data-card],[data-art],[data-open],[data-tog],[data-sort],label.dz,.cd{cursor:pointer}
@@ -444,6 +445,7 @@ a,button:not(:disabled),select,[data-card],[data-art],[data-open],[data-tog],[da
 </style>
 </head>
 <body>
+<div id="topTint" aria-hidden="true"></div>
 <header>
  <div class="in">
   <div class="top">
