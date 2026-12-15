@@ -774,7 +774,7 @@ async function artDrawer(id){
 async function uploadFiles(id,list){
  if(!files||!list.length)return [];const out=[];
  for(let k=0;k<list.length;k++){const f=list[k];sv(`Lädt hoch … ${k+1}/${list.length}`);
-  try{const p=await files.upload(f,id);out.push({p,n:f.name,s:f.size,t:f.type||'',at:new Date().toISOString(),by:me||''})}catch(e){console.error(e);sv('Hochladen fehlgeschlagen','bad');toast(`„${f.name}“ konnte nicht hochgeladen werden.`)}}
+  try{const p=await files.upload(f,id);out.push({p,n:f.name,s:f.size,t:f.type||'',at:new Date().toISOString(),by:me||''})}catch(e){console.error(e);sv('Hochladen fehlgeschlagen','bad');const m=String((e&&(e.message||e.error))||e||'');toast(`„${f.name}“ konnte nicht hochgeladen werden: ${/not found|NoSuchBucket/i.test(m)?'Der Dateispeicher ist noch nicht eingerichtet (SQL-Skript 3 in Supabase ausführen).':/row-level|security|policy|Unauthorized|403/i.test(m)?'Keine Berechtigung – das SQL-Skript 3 wurde wohl nicht vollständig ausgeführt.':/size|large|413/i.test(m)?'Die Datei ist zu groß (max. 50 MB).':m}`)}}
  return out}
 async function assignArt(aid,iss){
  const a=arts.find(x=>x.id===aid);if(!a)return;iss=iss||'';if((a.issue||'')===iss)return;
