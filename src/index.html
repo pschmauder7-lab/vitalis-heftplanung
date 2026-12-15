@@ -231,15 +231,25 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:v
 /* Hamburger-Menü */
 .hmw{position:relative}
 .hb{width:46px;padding:0;display:grid;place-items:center}.hb svg{width:22px;height:22px}
-#hmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.22);min-width:250px;padding:8px;display:grid;gap:2px}
-#hmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;min-height:44px;font-weight:600;font-size:15px;color:var(--ink)}
+#hmenu{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(340px,86vw);background:#fff;color:var(--ink);box-shadow:-18px 0 50px rgba(0,40,40,.22);padding:calc(14px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;overflow-y:auto;overscroll-behavior:contain;transform:translateX(105%);visibility:hidden;transition:transform .5s var(--ios),visibility 0s .5s;border-radius:22px 0 0 22px}
+#hmenu.open{transform:none;visibility:visible;transition:transform .5s var(--ios),visibility 0s}
+#hmenu.drag{transition:none}
+#hmbg{position:fixed;inset:0;z-index:69;background:rgba(0,40,40,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+#hmbg.open{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+.hm-top{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 10px 12px}
+.hm-top b{font-family:var(--hf);font-size:28px;font-weight:800;text-transform:uppercase;color:var(--tdd)}
+#hmenu.open>*{animation:hmi .5s var(--ios) both}
+#hmenu.open>*:nth-child(2){animation-delay:.04s}#hmenu.open>*:nth-child(3){animation-delay:.07s}#hmenu.open>*:nth-child(4){animation-delay:.1s}#hmenu.open>*:nth-child(5){animation-delay:.13s}#hmenu.open>*:nth-child(6){animation-delay:.16s}#hmenu.open>*:nth-child(7){animation-delay:.19s}#hmenu.open>*:nth-child(8){animation-delay:.22s}#hmenu.open>*:nth-child(n+9){animation-delay:.25s}
+@keyframes hmi{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+#hmenu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:12px 14px;min-height:50px;font-weight:600;font-size:16px;color:var(--ink)}
+#hmenu button svg{width:20px!important;height:20px!important}
 #hmenu button svg{width:18px;height:18px;color:var(--td);flex:none}
 #hmenu button:hover:not(:disabled),#hmenu button:focus-visible{background:var(--bg2)}
 #hmenu button.on{background:var(--bg3);color:var(--tdd)}
 #hmenu button:disabled{color:var(--soft);cursor:default}#hmenu button:disabled svg{color:var(--soft)}
 #hmenu .soon{margin-left:auto;font-size:11px;font-weight:700;text-transform:uppercase;background:var(--bg3);color:var(--mut);padding:2px 7px;border-radius:99px}
 #hmenu .hm-h{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;padding:10px 12px 4px}
-#hmenu .hm-who{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px;font-weight:600}
+#hmenu .hm-who{padding:14px;margin:0 0 8px;font-weight:700;background:var(--bg2);border-radius:14px;display:flex;align-items:center;gap:10px}#hmenu .hm-who::before{content:'';width:10px;height:10px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 4px rgba(47,179,107,.18)}
 #hmenu .hm-who:empty{display:none}
 #hmenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
 
@@ -329,7 +339,11 @@ body:not(.red) #rk,body:not(.red) #rbar,body.red #pbar1,body.red #kpis,body.red 
 @media(max-width:700px){.xl{display:none}.agrid{grid-template-columns:1fr}.ag h2{font-size:23px}#rtabs button{font-size:14px;gap:4px}.tabs .tc{padding:1px 6px}}
 
 /* Bewegung: weich, federnd, nie im Weg */
-:root{--spring:cubic-bezier(.3,1.35,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
+.menu{animation:mIn .28s var(--ios);transform-origin:top left}
+.ac,.mi,.card,.kc,.grp{will-change:auto}
+:root{--spring:cubic-bezier(.3,1.35,.5,1);--ease:cubic-bezier(.2,.8,.2,1);--ios:cubic-bezier(.32,.72,0,1)}
+html{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.scroll,#drawer,dialog{overscroll-behavior:contain;scroll-behavior:smooth}
 .btn,.hbtn,.chip,.pill,.tabs button,.ib,.card,.mi .mw,#mini button,#hmenu button{transition:transform .18s var(--ease),background-color .2s,color .2s,box-shadow .2s,border-color .2s}
 .btn:active,.hbtn:active,.chip:active,.pill:active,.ib:active,#hmenu button:active{transform:scale(.95)}
 .tabs button:active{transform:scale(.97)}
@@ -337,20 +351,19 @@ body:not(.red) #rk,body:not(.red) #rbar,body.red #pbar1,body.red #kpis,body.red 
 .card:active{transform:scale(.98)}
 .btn{box-shadow:0 1px 2px rgba(0,80,80,.12)}.btn:not(.ghost):hover{box-shadow:0 6px 16px rgba(0,122,120,.28)}
 .pbar span{transition:width .7s var(--ease)}
-.ain{animation:ain .45s var(--ease) both}
+.ain{animation:ain .55s var(--ios) both}
 @keyframes ain{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .pill.pop{animation:pop .5s var(--spring)}
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .bump{display:inline-block;animation:bump .45s var(--spring)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
-#drawer{transition:transform .42s var(--spring),visibility .42s}
+#drawer{transition:transform .5s var(--ios),visibility .5s}
 dialog[open]{animation:dIn .32s var(--spring)}
 dialog[open]::backdrop{animation:bIn .25s ease}
 @keyframes dIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes bIn{from{opacity:0}to{opacity:1}}
-#hmenu:not([hidden]){animation:mIn .22s var(--spring);transform-origin:top right}
 @keyframes mIn{from{opacity:0;transform:scale(.92) translateY(-6px)}to{opacity:1;transform:none}}
-#toast{transition:transform .4s var(--spring),visibility .4s}
+#toast{transition:transform .45s var(--ios),visibility .45s}
 #sv{transition:transform .35s var(--spring),background-color .25s}
 .plak{animation:plak .6s var(--spring) both}
 @keyframes plak{from{opacity:0;transform:translateY(-8px) scale(.9)}to{opacity:1;transform:none}}
@@ -374,7 +387,8 @@ dialog[open]::backdrop{animation:bIn .25s ease}
     <select id="issSel" aria-label="Ausgabe wählen"></select>
     <div class="hmw">
      <button class="hbtn hb" id="bMenu" aria-label="Menü" aria-expanded="false" aria-controls="hmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-     <div id="hmenu" hidden>
+     <div id="hmenu" aria-hidden="true" role="dialog" aria-label="Menü">
+      <div class="hm-top"><b>Menü</b><button class="ib" id="hmX" aria-label="Menü schließen" style="min-height:44px;width:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="hm-who" id="who"></div>
       <div class="hm-h">Werkzeuge</div>
       <button id="mPlan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Heftplanung</button>
@@ -943,9 +957,17 @@ $('#miniTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 new IntersectionObserver(es=>{$('#mini').hidden=es[0].isIntersecting}).observe($('header .top'));
 
 /* Menü */
-const hm=(open)=>{const m=$('#hmenu'),b=$('#bMenu');m.hidden=!open;b.setAttribute('aria-expanded',open);if(open){const f=m.querySelector('button:not(:disabled):not([hidden])');if(f)f.focus()}};
-document.addEventListener('click',e=>{const t=e.target;if(t.closest('#bMenu')){hm($('#hmenu').hidden);return}if(!t.closest('#hmenu')||t.closest('#hmenu button'))if(!$('#hmenu').hidden)hm(false)},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#hmenu').hidden){hm(false);$('#bMenu').focus()}});
+document.body.appendChild($('#hmenu'));{const bg=document.createElement('div');bg.id='hmbg';document.body.appendChild(bg)}
+const hmOpen=()=>$('#hmenu').classList.contains('open');
+const hm=(open)=>{const m=$('#hmenu'),b=$('#bMenu');m.classList.toggle('open',open);$('#hmbg').classList.toggle('open',open);m.setAttribute('aria-hidden',!open);b.setAttribute('aria-expanded',open);m.style.transform='';
+ document.documentElement.style.overflow=open?'hidden':'';if(open){const f=m.querySelector('button:not(:disabled):not([hidden]):not(#hmX)');if(f)setTimeout(()=>f.focus({preventScroll:true}),80)}};
+/* Menü nach rechts wegwischen */
+{let sx=null,dx=0;const m=$('#hmenu');
+ m.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;dx=0},{passive:true});
+ m.addEventListener('touchmove',e=>{if(sx==null)return;dx=Math.max(0,e.touches[0].clientX-sx);if(dx>6){m.classList.add('drag');m.style.transform=`translateX(${dx}px)`;$('#hmbg').style.opacity=String(Math.max(0,1-dx/300))}},{passive:true});
+ m.addEventListener('touchend',()=>{m.classList.remove('drag');$('#hmbg').style.opacity='';if(dx>90)hm(false);else m.style.transform='';sx=null})}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('#bMenu')){hm(!hmOpen());return}if(!t.closest('#hmenu')||t.closest('#hmenu button'))if(hmOpen())hm(false)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hmOpen()){hm(false);$('#bMenu').focus({preventScroll:true})}});
 
 document.body.addEventListener('click',e=>{
  if(Date.now()<swBlock){e.preventDefault();return}
