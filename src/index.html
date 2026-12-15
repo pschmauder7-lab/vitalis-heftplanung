@@ -2,7 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00a99c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Heftplanung">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/pschmauder7-lab/vitalis-heftplanung/main/icon-180.png">
 <title>Vitalis Heftplanung</title>
 <meta name="claude:search" content="Gemeinsames Planungstool für ein Gesundheitsmagazin: pro Ausgabe sieht das Team, welche Anzeigenkunden und eigenen Rubriken fehlen, in Arbeit oder freigegeben sind. Gruppierte Liste, Kanban-Board und Auswertung mit Kundentreue und Seitenumfang, Zuständige mit Initialen, Fristen, Verlauf pro Eintrag. Heller Stil mit türkisem Markenkopf und Wellen, ähnlich Monday oder Asana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +38,7 @@ h1,h2,h3{font-family:var(--hf);margin:0;line-height:1.05}
 .s-frei{--c:#3f9a2d;--cb:#e2f3dc;--ct:#256b18}
 
 /* Kopf */
-header{position:relative;background:linear-gradient(100deg,#00af9d,#009a98);color:#fff;padding:18px 20px 64px}
+header{position:relative;background:linear-gradient(100deg,#00af9d,#009a98);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 64px}
 header .in{max-width:1280px;margin:0 auto;display:grid;gap:22px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:14px}
@@ -265,7 +271,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:v
 #dFilt .chips{margin:0}
 @media(max-width:700px){
  #chips,#fWer{display:none!important}#bFilt{display:inline-flex}
- header{padding:14px 16px 46px}header .in{gap:14px}
+ header{padding:calc(14px + env(safe-area-inset-top)) 16px 46px}header .in{gap:14px}
  .plak{font-size:19px;padding:5px 12px;margin-bottom:8px;white-space:nowrap}
  .kpis{grid-template-columns:1.3fr 1fr 1fr;gap:8px 14px}.kpis .kpi:first-child{grid-column:auto}
  .kpi .n{font-size:38px}.kpi .l{font-size:12.5px}.pbar{height:7px;margin-top:6px}
@@ -397,6 +403,36 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
  dialog form::before{content:'';display:block;width:40px;height:5px;border-radius:3px;background:#d3dbdb;margin:-12px auto 0}
  dialog[open]{animation:sIn .5s var(--ios)}
 }
+
+/* Deutlich sichtbare Hover-Effekte (nur mit Maus, nicht auf Touch) */
+html{background:#fff}
+#mini{padding-top:env(safe-area-inset-top)}
+tbody td{transition:background-color .2s ease}
+a,button:not(:disabled),select,[data-card],[data-art],[data-open],[data-tog],[data-sort],label.dz,.cd{cursor:pointer}
+@media(hover:hover){
+ tbody tr:hover td{background:#eaf7f4}
+ .btn:not(:disabled):hover{transform:translateY(-1px)}
+ .btn:not(.ghost):not(.warn):not(:disabled):hover{background:var(--tdd);box-shadow:0 8px 22px rgba(0,122,120,.35)}
+ .btn.ghost:not(:disabled):hover{background:#dbe6e6;box-shadow:0 4px 12px rgba(0,60,60,.08)}
+ .chip:hover{border-color:var(--td);color:var(--tdd);background:#effaf8;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,122,120,.12)}
+ .pill:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 0 0 2px rgba(0,122,120,.18),0 4px 10px rgba(0,0,0,.08)}
+ .sel:hover,.srch input:not(:focus):hover{background-color:#e1eaea}
+ .tabs button:not([aria-selected=true]):hover{color:var(--ink);background:rgba(255,255,255,.6)}
+ .ib:hover{background:#e6eeee;color:var(--ink)}.ib.del:hover{color:#c8381f;background:#fde7e2}
+ td input:not([readonly]):hover,td select:hover{border-color:#b9d9d4;background:#fff}
+ .card:hover{border-color:#b9e3dc}
+ .ac:hover{border-color:#b9e3dc}
+ .mi:hover .mw{background:#f2faf8}
+ [data-sort]:hover{color:var(--tdd);text-decoration:underline;text-underline-offset:3px}
+ .gh:hover{background:#f4fbfa}
+ #hmenu button:hover:not(:disabled){background:#eaf6f4;transform:translateX(4px)}
+ .iss select:hover{box-shadow:0 6px 18px rgba(0,0,0,.14);transform:translateY(-1px)}
+ #bMenu:hover{background:rgba(255,255,255,.22)}
+ .cd:hover{background:rgba(255,255,255,.28)}
+ .lnk2:hover{text-decoration:underline;text-underline-offset:3px}
+ .fr:hover{border-color:#b9e3dc}
+}
+.iss select,.gh,.fr,#hmenu button{transition:transform .25s var(--ios),box-shadow .25s,background-color .2s,border-color .2s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){.kbd{display:none}.srch input{width:100%}.srch{flex:1 1 100%}.tools{width:100%}}
 </style>
