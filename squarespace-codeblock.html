@@ -1,0 +1,23 @@
+<div id="vh-wrap" style="min-height:60px"></div>
+<script>
+/* Vitalis Heftplanung – Lader: holt immer die aktuelle Version von GitHub */
+(function(){
+if(window.__vhLoaded)return;window.__vhLoaded=true;
+var REPO="pschmauder7-lab/vitalis-heftplanung",KEY="vh-app-cache";
+var w=document.getElementById("vh-wrap");
+var inEditor=false;try{inEditor=window.top!==window.self}catch(e){inEditor=true}
+if(inEditor){w.innerHTML='<div style="padding:24px;border:2px dashed #00bda4;border-radius:12px;font:16px sans-serif;color:#007a78;text-align:center">Vitalis Heftplanung – wird beim normalen Aufruf der Seite im Vollbild angezeigt.</div>';return}
+w.innerHTML='<div style="padding:40px;font:16px sans-serif;color:#007a78;text-align:center">Heftplanung wird geladen …</div>';
+function show(html){
+ var f=document.createElement("iframe");f.title="Vitalis Heftplanung";f.setAttribute("allow","clipboard-write; fullscreen");
+ f.style.cssText="position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;border:0;margin:0;padding:0;z-index:2147483647;background:#fff;display:block";
+ f.srcdoc=html;document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";document.body.appendChild(f)}
+function get(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){if(t.indexOf("<html")<0)throw new Error("kein HTML");return t})}
+var t=Date.now();
+get("https://raw.githubusercontent.com/"+REPO+"/main/app.html?t="+t)
+ .catch(function(){return get("https://cdn.jsdelivr.net/gh/"+REPO+"@main/app.html")})
+ .then(function(h){try{localStorage.setItem(KEY,h)}catch(e){}show(h)})
+ .catch(function(){var c=null;try{c=localStorage.getItem(KEY)}catch(e){}
+  if(c)show(c);else w.innerHTML='<div style="padding:40px;font:16px sans-serif;color:#a3301b;text-align:center">Die Heftplanung konnte gerade nicht geladen werden. Bitte später neu laden.</div>'});
+})();
+</script>
